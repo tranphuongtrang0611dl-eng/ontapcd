@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc nghiệm GDCD 7 – Ôn tập cuối HK I</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --primary:#4f46e5;--primary-dark:#4338ca;--primary-soft:#eef2ff;
+    --green:#10b981;--green-soft:#ecfdf5;
+    --red:#ef4444;--red-soft:#fef2f2;
+    --amber:#f59e0b;
+    --ink:#1e293b;--muted:#64748b;--line:#e2e8f0;
+    --card:#fff;--radius:16px;
+  }
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    color:var(--ink);min-height:100vh;line-height:1.55;
+    background:
+      radial-gradient(1100px 550px at 8% -12%,#e0e7ff 0%,transparent 60%),
+      radial-gradient(900px 480px at 102% 0%,#ccfbf1 0%,transparent 55%),
+      #f1f5f9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:22px 16px 80px;}
+
+  /* TOPBAR */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo{
+    width:46px;height:46px;border-radius:14px;flex:none;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;font-weight:800;font-size:16px;letter-spacing:.5px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px -6px rgba(99,102,241,.7);
+  }
+  .brand-title{font-weight:800;font-size:15.5px;letter-spacing:-.2px;}
+  .brand-sub{font-size:12.5px;color:var(--muted);}
+  .ghost{
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:9px 16px;border-radius:11px;font-size:13.5px;font-weight:600;
+    cursor:pointer;transition:.18s;white-space:nowrap;
+  }
+  .ghost:hover{border-color:#c7d2fe;background:var(--primary-soft);color:var(--primary-dark);}
+
+  /* HERO / HOME */
+  .hero{
+    background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#9333ea 100%);
+    color:#fff;border-radius:22px;padding:30px 28px;margin-bottom:24px;
+    box-shadow:0 20px 40px -20px rgba(79,70,229,.8);
+  }
+  .hero h1{font-size:25px;line-height:1.25;letter-spacing:-.5px;margin-bottom:8px;}
+  .hero p{font-size:14px;opacity:.92;}
+  .hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .pill{
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+    padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
+    backdrop-filter:blur(6px);
+  }
+
+  .part-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .part-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;cursor:pointer;text-align:left;transition:.2s;position:relative;
+    display:flex;gap:16px;align-items:flex-start;font-family:inherit;width:100%;
+  }
+  .part-card::after{
+    content:'';position:absolute;inset:0;border-radius:var(--radius);
+    box-shadow:0 0 0 2px var(--primary) inset;opacity:0;transition:.2s;pointer-events:none;
+  }
+  .part-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(30,41,59,.55);}
+  .part-card:hover::after{opacity:1;}
+  .part-emoji{
+    flex:none;width:56px;height:56px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    background:var(--primary-soft);
+  }
+  .part-body{flex:1;}
+  .part-name{font-weight:800;font-size:16px;letter-spacing:-.3px;margin-bottom:3px;}
+  .part-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:8px;}
+  .part-meta{display:flex;gap:6px;flex-wrap:wrap;}
+  .part-tag{
+    font-size:11.5px;font-weight:700;background:#f1f5f9;color:#475569;
+    padding:3px 10px;border-radius:999px;
+  }
+
+  /* SECTION / CARD */
+  .section-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:26px 0 12px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px;}
+  .situation-label{
+    display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.6px;color:var(--primary-dark);
+    background:var(--primary-soft);padding:5px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .context{font-size:14px;color:#475569;background:#f8fafc;border-left:3px solid #c7d2fe;
+    padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:16px;}
+
+  /* STATEMENTS (classic) */
+  .stmt{padding:16px 0;border-top:1px dashed var(--line);}
+  .stmt:first-of-type{border-top:none;padding-top:0;}
+  .stmt-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:11px;}
+  .badge{
+    flex:none;min-width:30px;height:24px;padding:0 7px;border-radius:7px;
+    background:#e0e7ff;color:#3730a3;font-size:11.5px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .stmt-text{font-size:14.3px;}
+  .choice{display:flex;gap:10px;padding-left:40px;}
+  .opt{
+    flex:1;max-width:150px;padding:10px 14px;border-radius:11px;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;
+    color:var(--muted);transition:.15s;font-family:inherit;
+  }
+  .opt:hover{border-color:#c7d2fe;color:var(--primary-dark);background:#fafaff;}
+  .opt.sel-t{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 14px -6px rgba(16,185,129,.9);}
+  .opt.sel-f{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 14px -6px rgba(239,68,68,.9);}
+
+  /* MCQ OPTIONS */
+  .opt-list{display:flex;flex-direction:column;gap:8px;padding-left:40px;}
+  .opt-full{
+    display:flex;gap:12px;padding:11px 14px;border:1.5px solid var(--line);
+    border-radius:11px;background:#fff;cursor:pointer;text-align:left;width:100%;
+    font-size:13.8px;color:var(--ink);transition:.15s;font-family:inherit;align-items:center;
+  }
+  .opt-full:hover{border-color:#c7d2fe;background:#fafaff;}
+  .opt-letter{
+    flex:none;width:28px;height:28px;border-radius:8px;
+    background:#e0e7ff;color:#3730a3;font-weight:800;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .opt-full.selected{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px rgba(79,70,229,.15);}
+  .opt-full.selected .opt-letter{background:var(--primary);color:#fff;}
+  .opt-full.right{background:var(--green);border-color:var(--green);color:#fff;}
+  .opt-full.right .opt-letter{background:rgba(255,255,255,.3);color:#fff;}
+  .opt-full.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+  .opt-full.wrong .opt-letter{background:rgba(255,255,255,.3);color:#fff;}
+  .opt-full:disabled{cursor:default;}
+
+  /* ACTION BAR */
+  .actionbar{
+    position:sticky;bottom:14px;margin-top:18px;z-index:20;
+    background:rgba(255,255,255,.93);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:15px;padding:12px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    box-shadow:0 12px 28px -18px rgba(15,23,42,.6);
+  }
+  .progress-txt{font-size:13.5px;font-weight:700;color:var(--muted);}
+  .progress-txt b{color:var(--primary);}
+  .btn{
+    border:none;border-radius:11px;padding:11px 22px;font-size:14px;font-weight:700;
+    cursor:pointer;font-family:inherit;transition:.18s;
+  }
+  .btn-primary{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 8px 18px -8px rgba(79,70,229,.9);}
+  .btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none;box-shadow:none;}
+  .btn-light{background:#fff;border:1px solid var(--line);color:var(--ink);}
+  .btn-light:hover{border-color:#c7d2fe;background:var(--primary-soft);}
+
+  /* STEP / SPEED */
+  .stepbar{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:20px;}
+  .stepbar > i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#8b5cf6);border-radius:999px;transition:width .3s;}
+  .step-count{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase;}
+  .step-q{font-size:16.5px;font-weight:600;line-height:1.55;margin:6px 0 20px;}
+  .step-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .big-opt{
+    padding:18px;border-radius:14px;border:2px solid var(--line);background:#fff;
+    font-size:16px;font-weight:800;cursor:pointer;transition:.16s;font-family:inherit;color:var(--muted);
+  }
+  .big-opt:hover{border-color:#c7d2fe;background:#fafaff;color:var(--primary-dark);}
+  .big-opt.right{background:var(--green);border-color:var(--green);color:#fff;}
+  .big-opt.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+  .big-opt:disabled{cursor:default;}
+  .feedback{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14px;display:none;}
+  .feedback.show{display:block;animation:pop .25s ease;}
+  .feedback.ok{background:var(--green-soft);border:1px solid #a7f3d0;color:#065f46;}
+  .feedback.no{background:var(--red-soft);border:1px solid #fecaca;color:#991b1b;}
+  @keyframes pop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* SPEED TIMER */
+  .speed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .timer{font-size:22px;font-weight:900;color:var(--primary);font-variant-numeric:tabular-nums;}
+  .timer.warn{color:var(--red);}
+  .tbar{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:22px;}
+  .tbar > i{display:block;height:100%;width:100%;border-radius:999px;background:var(--green);transition:background .2s;}
+
+  /* RESULT */
+  .result-hero{text-align:center;padding:34px 20px;}
+  .score-ring{
+    width:150px;height:150px;border-radius:50%;margin:0 auto 18px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:conic-gradient(var(--primary) calc(var(--p)*1%),#e2e8f0 0);
+    position:relative;
+  }
+  .score-ring::before{content:'';position:absolute;inset:13px;border-radius:50%;background:#fff;}
+  .score-num{position:relative;font-size:36px;font-weight:900;letter-spacing:-1.5px;}
+  .score-sub{position:relative;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+  .result-msg{font-size:17px;font-weight:800;margin-bottom:6px;}
+  .result-detail{font-size:14px;color:var(--muted);}
+  .stat-row{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 22px;min-width:110px;}
+  .stat b{display:block;font-size:22px;font-weight:900;letter-spacing:-.5px;}
+  .stat span{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  .stat.ok b{color:var(--green);}
+  .stat.no b{color:var(--red);}
+  .stat.skip b{color:var(--amber);}
+
+  .rev-item{display:flex;gap:10px;padding:13px 0;border-top:1px dashed var(--line);}
+  .rev-item:first-child{border-top:none;}
+  .rev-item .badge{background:#f1f5f9;color:#475569;}
+  .rev-item.ok .badge{background:var(--green-soft);color:#047857;}
+  .rev-item.no .badge{background:var(--red-soft);color:#b91c1c;}
+  .rev-item.skip .badge{background:#fef3c7;color:#92400e;}
+  .rev-body{flex:1;min-width:0;}
+  .rev-text{font-size:13.8px;margin-bottom:6px;}
+  .rev-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.3px;color:var(--muted);}
+  .rev-meta b{font-weight:800;}
+  .rev-meta .u-ok{color:var(--green);}
+  .rev-meta .u-no{color:var(--red);}
+  .rev-exp{font-size:12.8px;color:#475569;background:#f8fafc;border-radius:9px;padding:8px 11px;margin-top:8px;}
+
+  .divider{display:flex;align-items:center;gap:12px;margin:26px 0 12px;}
+  .divider span{font-size:12.5px;font-weight:800;color:var(--primary-dark);text-transform:uppercase;letter-spacing:.8px;}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line);}
+
+  .foot-note{text-align:center;font-size:12.5px;color:#94a3b8;margin-top:30px;}
+
+  @media (max-width:560px){
+    .choice,.opt-list{padding-left:0;}
+    .hero{padding:24px 20px;}
+    .hero h1{font-size:21px;}
+    .step-opts{grid-template-columns:1fr;}
+    .actionbar{flex-direction:column;align-items:stretch;text-align:center;}
+    .part-card{flex-direction:column;align-items:flex-start;gap:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">GD</div>
+      <div>
+        <div class="brand-title">GDCD 7 · Ôn tập cuối HK I</div>
+        <div class="brand-sub">Trắc nghiệm nhiều lựa chọn & Đúng – Sai</div>
+      </div>
+    </div>
+    <button class="ghost" id="homeBtn">⌂ Trang chủ</button>
+  </div>
+  <main id="screen"></main>
+</div>
+
+<script>
+/* =========================================================
+   DỮ LIỆU
+   ========================================================= */
+const LETTERS    = ['a','b','c','d'];
+const UP_LETTERS = ['A','B','C','D'];
+
+/* ---- PHẦN A: TRẮC NGHIỆM NHIỀU LỰA CHỌN (24 câu) ---- */
+const MCQ_DATA = [
+  { text:"Chữ tín là", a:2, opts:[
+    "không giữ lời hứa","hẹn mà không đến",
+    "niềm tin của con người đối với nhau","không có trách nhiệm với lời nói"],
+    e:"Chữ tín là niềm tin của con người đối với nhau." },
+  { text:"Biểu hiện giữ chữ tín là", a:2, opts:[
+    "không hoàn thành nhiệm vụ được giao","không đúng hẹn trong các mối quan hệ",
+    "nói đi đôi với làm","cứ hứa đã, làm được đến đâu thì tính sau"],
+    e:"Giữ chữ tín là nói đi đôi với làm, thực hiện đúng lời hứa và cam kết." },
+  { text:"Câu thành ngữ nói về chữ tín là", a:0, opts:[
+    "một lần bất tín, vạn lần bất tin","chết đứng còn hơn sống quỳ",
+    "cây ngay không sợ chết đứng","chết vinh còn hơn sống nhục"],
+    e:"“Một lần bất tín, vạn lần bất tin” – mất lòng tin một lần thì rất khó lấy lại." },
+  { text:"Hành vi không giữ chữ tín là", a:0, opts:[
+    "không giữ được lời hứa trong các mối quan hệ","hoàn thành nhiệm vụ đã phân công",
+    "thực hiện điều đã cam kết","đến đúng hẹn"],
+    e:"Không giữ được lời hứa chính là hành vi không giữ chữ tín." },
+  { text:"Biểu hiện của sự quan tâm là", a:2, opts:[
+    "xem tin nhắn trên điện thoại của chị","luôn can thiệp vào đời sống riêng tư của người khác",
+    "thường xuyên chú ý đến bà khi bà bị ốm","sẵn sàng bao che cho việc làm sai trái của bạn"],
+    e:"Quan tâm là chú ý, săn sóc đến người khác — như chú ý đến bà khi bà bị ốm." },
+  { text:"Biểu hiện của sự cảm thông là", a:2, opts:[
+    "không bỏ qua lỗi lầm của người khác","giận dỗi khi đi chơi về muộn bị bố mẹ mắng",
+    "đặt mình vào vị trí của mẹ để hiểu và thông cảm cho mẹ","không giúp đỡ bạn học yếu khi được cô giáo phân công"],
+    e:"Cảm thông là đặt mình vào vị trí người khác để hiểu và thông cảm cho họ." },
+  { text:"Việc làm thể hiện sự chia sẻ là", a:3, opts:[
+    "thờ ơ khi chứng kiến tai nạn giao thông","giúp đỡ người nghèo để được chú ý",
+    "tham gia vào các tổ chức từ thiện để được nổi tiếng","giúp đỡ người khác lúc khó khăn, hoạn nạn"],
+    e:"Chia sẻ là giúp đỡ người khác khi họ gặp khó khăn, hoạn nạn." },
+  { text:"Nội dung đúng khi bàn về vấn đề quan tâm, cảm thông và chia sẻ là", a:3, opts:[
+    "chỉ người nào gặp khó khăn mới cần đến sự quan tâm, cảm thông và chia sẻ",
+    "chỉ nên quan tâm, cảm thông và chia sẻ khi người khác yêu cầu giúp đỡ",
+    "quan tâm, cảm thông và chia sẻ thì phải thể hiện bằng cách tặng quà cho nhau",
+    "quan tâm, cảm thông và chia sẻ giúp mọi người cảm thấy hạnh phúc hơn"],
+    e:"Quan tâm, cảm thông và chia sẻ giúp mọi người cảm thấy hạnh phúc hơn." },
+  { text:"Việc làm thể hiện tính tự giác, tích cực trong học tập là", a:0, opts:[
+    "chủ động học bài không cần ai nhắc nhở","làm bài khi có sự nhắc nhở của cha mẹ",
+    "thường xuyên cúp tiết học chơi game","khi bị phê bình trước lớp mới chịu học bài"],
+    e:"Tự giác học tập là chủ động học bài, không cần ai nhắc nhở." },
+  { text:"Biểu hiện của sự thiếu tự giác, tích cực trong học tập là", a:0, opts:[
+    "chép bài tập về nhà của bạn","chủ động đặt ra mục tiêu học tập",
+    "hỏi thầy cô những điều chưa hiểu","học hỏi qua mạng xã hội"],
+    e:"Chép bài tập về nhà của bạn là biểu hiện thiếu tự giác, tích cực trong học tập." },
+  { text:"Biểu hiện của học tập tự giác, tích cực là", a:1, opts:[
+    "vì mãi xem phim nên chưa học bài","chủ động trao đổi với bạn trong học tập",
+    "khi gặp bài khó không làm","chép sách giải khi gặp bài khó"],
+    e:"Chủ động trao đổi với bạn trong học tập là biểu hiện tự giác, tích cực." },
+  { text:"Biểu hiện thiếu tích cực, tự giác trong học tập là", a:2, opts:[
+    "chủ động tham gia câu lạc bộ học tập","xem phim nước ngoài để trau dồi vốn từ vựng",
+    "trong giờ học Hóa, N mang bài mĩ thuật ra vẽ","tìm các bài tập nâng cao để giải"],
+    e:"Làm việc riêng trong giờ học là biểu hiện thiếu tập trung, thiếu tự giác." },
+  { text:"Quan tâm, cảm thông và chia sẻ là sự quan tâm đến người khác, biết đặt mình vào vị trí của người khác để", a:0, opts:[
+    "thấu hiểu và giúp đỡ khi cần thiết","nhận được sự yêu quý của mọi người",
+    "được người khác giúp đỡ khi gặp khó khăn","tránh bị người khác phê bình"],
+    e:"Đặt mình vào vị trí người khác để thấu hiểu và giúp đỡ họ khi cần thiết." },
+  { text:"Hành động thể hiện sự quan tâm, cảm thông và chia sẻ là", a:1, opts:[
+    "chế giễu bạn khi bạn mắc lỗi","thăm hỏi và động viên bạn khi bị ốm",
+    "thờ ơ khi thấy người khác gặp khó khăn","chỉ giúp đỡ người thân của mình"],
+    e:"Thăm hỏi, động viên bạn khi bạn bị ốm là hành động quan tâm, chia sẻ." },
+  { text:"Khi thấy một bạn trong lớp có hoàn cảnh khó khăn, em nên làm gì?", a:2, opts:[
+    "Xa lánh vì sợ bị ảnh hưởng","Chê bai hoàn cảnh của bạn",
+    "Động viên, chia sẻ và giúp đỡ bạn phù hợp với khả năng","Không quan tâm vì đó không phải việc của mình"],
+    e:"Cần động viên, chia sẻ và giúp đỡ bạn phù hợp với khả năng của mình." },
+  { text:"Việc quan tâm, cảm thông và chia sẻ có ý nghĩa như thế nào?", a:3, opts:[
+    "Làm cho con người sống ích kỉ hơn","Làm cho các mối quan hệ trở nên xa cách",
+    "Giúp con người được hưởng lợi nhiều hơn","Góp phần xây dựng các mối quan hệ tốt đẹp, gắn bó"],
+    e:"Quan tâm, cảm thông và chia sẻ góp phần xây dựng các mối quan hệ tốt đẹp, gắn bó." },
+  { text:"Biểu hiện học tập tự giác, tích cực là", a:1, opts:[
+    "chỉ học bài khi bố mẹ nhắc nhở","chủ động lập kế hoạch và thực hiện nhiệm vụ học tập",
+    "chép bài của bạn khi không làm được bài tập","thường xuyên bỏ qua nhiệm vụ học tập"],
+    e:"Chủ động lập kế hoạch và thực hiện nhiệm vụ học tập là biểu hiện tự giác, tích cực." },
+  { text:"Hành vi nào sau đây không thể hiện sự tự giác, tích cực trong học tập?", a:3, opts:[
+    "Chủ động tìm hiểu kiến thức mới","Tích cực phát biểu xây dựng bài",
+    "Tự giác hoàn thành bài tập được giao","Chờ bạn làm bài rồi chép lại"],
+    e:"Chờ bạn làm bài rồi chép lại không thể hiện sự tự giác, tích cực." },
+  { text:"Để học tập tự giác, tích cực, học sinh cần", a:2, opts:[
+    "chỉ học những môn mình yêu thích","học tập theo sự nhắc nhở của người khác",
+    "xây dựng kế hoạch học tập phù hợp và kiên trì thực hiện","dành toàn bộ thời gian cho việc học, không cần nghỉ ngơi"],
+    e:"Xây dựng kế hoạch học tập phù hợp và kiên trì thực hiện." },
+  { text:"Học tập tự giác, tích cực giúp học sinh", a:0, opts:[
+    "phát huy tính chủ động, sáng tạo và đạt kết quả học tập tốt hơn","không cần sự hướng dẫn của thầy cô",
+    "luôn đạt điểm cao mà không cần cố gắng","không phải tham gia các hoạt động tập thể"],
+    e:"Học tập tự giác giúp phát huy tính chủ động, sáng tạo và đạt kết quả tốt hơn." },
+  { text:"Giữ chữ tín là biết coi trọng lòng tin của mọi người đối với mình và", a:2, opts:[
+    "hứa thật nhiều để được mọi người yêu quý","chỉ thực hiện lời hứa khi có lợi cho bản thân",
+    "thực hiện đúng lời hứa, trách nhiệm của mình","hứa những điều vượt quá khả năng của bản thân"],
+    e:"Giữ chữ tín là thực hiện đúng lời hứa và trách nhiệm của mình." },
+  { text:"Hành động nào sau đây thể hiện giữ chữ tín?", a:1, opts:[
+    "Hứa với bạn nhưng không thực hiện","Đã hứa trả sách đúng hẹn thì thực hiện đúng thời gian",
+    "Thường xuyên thất hứa với mọi người","Chỉ giữ lời hứa với những người có lợi cho mình"],
+    e:"Đã hứa thì thực hiện đúng hẹn là biểu hiện của giữ chữ tín." },
+  { text:"Vì sao chúng ta cần phải giữ chữ tín?", a:3, opts:[
+    "Vì muốn mọi người luôn làm theo ý mình","Vì muốn được người khác khen ngợi",
+    "Vì muốn tránh phải chịu trách nhiệm","Vì giữ chữ tín giúp tạo dựng niềm tin và các mối quan hệ tốt đẹp"],
+    e:"Giữ chữ tín giúp tạo dựng niềm tin và các mối quan hệ tốt đẹp." },
+  { text:"Khi không thể thực hiện được lời hứa do có lí do chính đáng, em nên làm gì?", a:2, opts:[
+    "Im lặng và không giải thích","Đổ lỗi cho người khác",
+    "Chủ động thông báo, xin lỗi và tìm cách khắc phục","Xem như lời hứa không còn giá trị"],
+    e:"Cần chủ động thông báo, xin lỗi và tìm cách khắc phục." }
+];
+
+/* ---- PHẦN B: ĐÚNG – SAI (6 tình huống × 4 ý) ---- */
+const TF_DATA = [
+  { who:"Bạn Lan",
+    context:"Lan là học sinh lớp 6. Hằng ngày, Lan chủ động sắp xếp thời gian học tập, hoàn thành bài tập trước khi đến lớp. Khi gặp bài khó, Lan thường tự tìm hiểu trong sách và mạnh dạn hỏi thầy cô, bạn bè để được hướng dẫn.",
+    statements:[
+      {t:"Lan chủ động sắp xếp thời gian và hoàn thành bài tập là biểu hiện của học tập tự giác, tích cực.", a:true,
+       e:"Chủ động lên kế hoạch và hoàn thành bài tập trước khi đến lớp chính là biểu hiện của tính tự giác, tích cực."},
+      {t:"Học tập tự giác, tích cực giúp học sinh phát huy khả năng chủ động và nâng cao kết quả học tập.", a:true,
+       e:"Đây là ý nghĩa của học tập tự giác, tích cực: phát huy tính chủ động, sáng tạo và đạt kết quả tốt hơn."},
+      {t:"Khi gặp bài khó, Lan nên bỏ qua vì tự giác học tập có nghĩa là phải tự giải quyết mọi vấn đề mà không cần ai giúp đỡ.", a:false,
+       e:"Sai. Tự giác không có nghĩa là không nhờ ai giúp. Gặp bài khó vẫn nên mạnh dạn hỏi thầy cô, bạn bè."},
+      {t:"Học sinh cần góp ý, nhắc nhở bạn bè khi các bạn chưa có ý thức tự giác trong học tập.", a:true,
+       e:"Góp ý, nhắc nhở bạn bè là việc làm đúng, giúp nhau cùng tiến bộ."}
+    ]},
+  { who:"Bạn Minh",
+    context:"Minh hứa với bạn sẽ trả quyển sách đã mượn vào thứ Hai. Tuy nhiên, Minh quên mang sách đến lớp. Khi được bạn nhắc nhở, Minh đã xin lỗi và hẹn trả vào ngày hôm sau.",
+    statements:[
+      {t:"Minh đã có biểu hiện chưa thực hiện đúng lời hứa.", a:true,
+       e:"Minh hứa trả sách vào thứ Hai nhưng quên mang sách — đây là biểu hiện chưa thực hiện đúng lời hứa."},
+      {t:"Giữ chữ tín là coi trọng lòng tin của mọi người đối với mình.", a:true,
+       e:"Đây là khái niệm giữ chữ tín: biết coi trọng lòng tin của mọi người đối với mình và thực hiện đúng lời hứa."},
+      {t:"Khi đã hứa, dù trong hoàn cảnh nào cũng không cần giải thích nếu không thực hiện được.", a:false,
+       e:"Sai. Khi không thể thực hiện được lời hứa, cần chủ động thông báo, xin lỗi và tìm cách khắc phục."},
+      {t:"Minh cần rút kinh nghiệm, chủ động thực hiện lời hứa và có trách nhiệm với lời nói của mình.", a:true,
+       e:"Đây là cách ứng xử đúng đắn để giữ gìn chữ tín và niềm tin của bạn bè."}
+    ]},
+  { who:"Bạn Hùng",
+    context:"Trước kì kiểm tra học kì, Hùng phải hoàn thành nhiều bài tập và ôn tập nhiều môn học. Hùng cảm thấy lo lắng, khó tập trung, thường xuyên mệt mỏi.",
+    statements:[
+      {t:"Khối lượng bài tập nhiều và áp lực kiểm tra có thể là nguyên nhân gây căng thẳng.", a:true,
+       e:"Áp lực học tập, khối lượng công việc lớn là nguyên nhân phổ biến gây căng thẳng."},
+      {t:"Lo lắng, khó tập trung và mệt mỏi có thể là những biểu hiện của cơ thể khi bị căng thẳng.", a:true,
+       e:"Đây đều là những biểu hiện thường gặp về thể chất và tinh thần khi bị căng thẳng."},
+      {t:"Khi căng thẳng, Hùng nên thức khuya liên tục để hoàn thành tất cả công việc.", a:false,
+       e:"Sai. Thức khuya liên tục làm căng thẳng nặng hơn và ảnh hưởng xấu đến sức khỏe."},
+      {t:"Hùng nên lập kế hoạch ôn tập hợp lí, nghỉ ngơi phù hợp và trao đổi với thầy cô, người thân khi cần thiết.", a:true,
+       e:"Đây là cách ứng phó tích cực với căng thẳng trong học tập."}
+    ]},
+  { who:"Bạn Mai",
+    context:"Trong giờ học, cô giáo giao bài tập nhóm nhưng không bắt buộc phải nộp. Hầu hết các bạn trong lớp đều không làm, riêng Mai vẫn chủ động hoàn thành bài vì muốn hiểu bài kỹ hơn.",
+    statements:[
+      {t:"Mai chủ động hoàn thành bài không cần ai nhắc nhở là biểu hiện của tự giác, tích cực.", a:true,
+       e:"Tự làm bài dù không bị bắt buộc, không cần ai nhắc nhở — đúng là biểu hiện của tự giác, tích cực."},
+      {t:"Người học tự giác, tích cực thường đạt kết quả học tập tốt và được thầy cô, bạn bè tin tưởng.", a:true,
+       e:"Tự giác, tích cực giúp nâng cao kết quả học tập và tạo được sự tin tưởng của mọi người."},
+      {t:"Mai nên chờ cô hoặc các bạn nhắc nhở rồi mới làm bài để đỡ tốn công sức.", a:false,
+       e:"Sai. Học tập cần tự giác, không nên chờ người khác nhắc nhở."},
+      {t:"Chúng ta cần góp ý, phê phán những việc làm thiếu tự giác tích cực trong học tập.", a:true,
+       e:"Góp ý, phê phán việc làm thiếu tự giác là việc nên làm để xây dựng tập thể tốt hơn."}
+    ]},
+  { who:"Bạn Nam",
+    context:"Trong lớp, Nam hứa với tổ trưởng sẽ hoàn thành phần báo cáo nhóm trước chiều thứ Sáu. Tuy nhiên, đến hạn, Nam vẫn chưa làm xong vì mải chơi game.",
+    statements:[
+      {t:"Nam chưa giữ lời hứa với mọi người.", a:true,
+       e:"Nam đã hứa hoàn thành báo cáo trước chiều thứ Sáu nhưng không làm — chưa giữ lời hứa."},
+      {t:"Khi không giữ đúng lời hứa, ta sẽ mất niềm tin của người khác dành cho mình.", a:true,
+       e:"Đây chính là tác hại của việc không giữ chữ tín."},
+      {t:"Nam có thể xin lỗi tổ trưởng và nhanh chóng hoàn thành phần việc của mình để khắc phục sai sót.", a:true,
+       e:"Đây là cách khắc phục đúng đắn: nhận lỗi và nhanh chóng hoàn thành nhiệm vụ."},
+      {t:"Nam không cần xin lỗi vì chỉ là việc nhỏ, bạn bè sẽ bỏ qua.", a:false,
+       e:"Sai. Dù việc nhỏ cũng cần xin lỗi và khắc phục — giữ chữ tín phải bắt đầu từ những việc nhỏ nhất."}
+    ]},
+  { who:"Bạn An",
+    context:"An là học sinh lớp 7, An học giỏi và được thầy cô, bạn bè yêu quý. Gần đây, An đang phải chuẩn bị cho kì thi cuối học kì. Bố mẹ An rất kì vọng vào An, thường xuyên nhắc nhở và yêu cầu An phải đạt điểm cao nhất lớp. An dành gần như toàn bộ thời gian để học bài, ít ngủ, ít tham gia các hoạt động vui chơi khác. An bắt đầu cảm thấy đau đầu, khó ngủ, dễ cáu gắt với em trai và thường xuyên lo lắng về kết quả thi.",
+    statements:[
+      {t:"Biểu hiện sự căng thẳng của An là đau đầu, khó ngủ, dễ cáu gắt với em trai.", a:true,
+       e:"Đây là những biểu hiện rõ ràng của căng thẳng mà An đang gặp phải."},
+      {t:"Do căng thẳng nên An cảm thấy đau đầu, khó ngủ, cáu gắt với em trai.", a:true,
+       e:"Căng thẳng tác động tiêu cực đến sức khỏe thể chất và tinh thần, gây ra các biểu hiện này."},
+      {t:"Việc An dành ít thời gian ngủ và vui chơi để học là cách ứng phó tích cực với căng thẳng.", a:false,
+       e:"Sai. Đây là cách ứng phó tiêu cực, càng làm căng thẳng nặng thêm và ảnh hưởng sức khỏe."},
+      {t:"Để giảm bớt căng thẳng, An nên tiếp tục tập trung học nhiều hơn nữa để đạt điểm cao, đáp ứng kì vọng của bố mẹ.", a:false,
+       e:"Sai. An cần cân bằng giữa học tập và nghỉ ngơi, chia sẻ với gia đình để giảm áp lực."}
+    ]}
+];
+
+/* ---- Chuyển đổi thành mảng phẳng ---- */
+const A_ITEMS = MCQ_DATA.map((q, i) => ({
+  id: 'A' + (i+1),
+  type: 'mc',
+  label: 'Câu ' + (i+1),
+  text: q.text,
+  options: q.opts,
+  answer: q.a,
+  explain: q.e
+}));
+
+const B_ITEMS = [];
+TF_DATA.forEach((sit, si) => sit.statements.forEach((st, qi) => {
+  B_ITEMS.push({
+    id: 'B' + si + LETTERS[qi],
+    type: 'tf',
+    label: (si+1) + LETTERS[qi],
+    text: st.t,
+    answer: st.a,
+    explain: st.e,
+    situation: { index: si+1, who: sit.who, context: sit.context }
+  });
+}));
+
+const ALL_ITEMS = [...A_ITEMS, ...B_ITEMS];
+
+function getItems(part){
+  if (part === 'A')   return A_ITEMS;
+  if (part === 'B')   return B_ITEMS;
+  return ALL_ITEMS;
+}
+function partName(part){
+  return part === 'A' ? 'Phần A · Trắc nghiệm nhiều lựa chọn'
+       : part === 'B' ? 'Phần B · Trắc nghiệm Đúng – Sai'
+       : 'Thi tổng hợp';
+}
+
+/* =========================================================
+   TIỆN ÍCH
+   ========================================================= */
+const screen  = document.getElementById('screen');
+const homeBtn = document.getElementById('homeBtn');
+homeBtn.addEventListener('click', () => renderHome());
+
+function yn(v){ return v ? 'Đúng' : 'Sai'; }
+function pct(n, d){ return d ? Math.round(n * 100 / d) : 0; }
+
+function answerText(item, val){
+  if (val === null || val === undefined) return 'Chưa trả lời';
+  if (item.type === 'tf') return val ? 'Đúng' : 'Sai';
+  return UP_LETTERS[val] + '. ' + item.options[val];
+}
+
+/* =========================================================
+   TRANG CHỦ
+   ========================================================= */
+function renderHome(){
+  screen.innerHTML = `
+    <div class="hero">
+      <h1>Trắc nghiệm GDCD 7<br>Ôn tập cuối học kì I</h1>
+      <p>Bộ đề gồm <b>24 câu trắc nghiệm nhiều lựa chọn</b> và <b>6 tình huống Đúng – Sai (24 ý)</b>,
+         bám sát nội dung: giữ chữ tín, quan tâm – cảm thông – chia sẻ, tự giác – tích cực trong học tập
+         và ứng phó với căng thẳng.</p>
+      <div class="pills">
+        <span class="pill">48 câu hỏi</span>
+        <span class="pill">3 hình thức làm bài</span>
+        <span class="pill">Chấm điểm tức thì</span>
+      </div>
+    </div>
+
+    <div class="section-title">Chọn phần bạn muốn làm</div>
+    <div class="part-grid">
+      <button class="part-card" data-part="A">
+        <div class="part-emoji">📝</div>
+        <div class="part-body">
+          <div class="part-name">Phần A · Trắc nghiệm nhiều lựa chọn</div>
+          <div class="part-desc">Mỗi câu có 4 phương án A, B, C, D — chọn một đáp án đúng nhất.</div>
+          <div class="part-meta">
+            <span class="part-tag">24 câu</span>
+            <span class="part-tag">Chữ tín · Quan tâm · Tự giác</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="part-card" data-part="B">
+        <div class="part-emoji">🎯</div>
+        <div class="part-body">
+          <div class="part-name">Phần B · Trắc nghiệm Đúng – Sai</div>
+          <div class="part-desc">6 tình huống thực tế, mỗi tình huống có 4 nhận định cần xác định Đúng hoặc Sai.</div>
+          <div class="part-meta">
+            <span class="part-tag">6 tình huống</span>
+            <span class="part-tag">24 nhận định</span>
+          </div>
+        </div>
+      </button>
+
+      <button class="part-card" data-part="ALL">
+        <div class="part-emoji">🏆</div>
+        <div class="part-body">
+          <div class="part-name">Thi tổng hợp</div>
+          <div class="part-desc">Làm liền mạch cả Phần A và Phần B như một bài kiểm tra hoàn chỉnh.</div>
+          <div class="part-meta">
+            <span class="part-tag">48 câu</span>
+            <span class="part-tag">Đánh giá toàn diện</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <p class="foot-note">Chúc bạn ôn tập hiệu quả! 💪</p>
+  `;
+  screen.querySelectorAll('.part-card').forEach(b => {
+    b.addEventListener('click', () => renderModeSelect(b.dataset.part));
+  });
+  window.scrollTo({ top: 0 });
+}
+
+/* =========================================================
+   CHỌN HÌNH THỨC LÀM BÀI
+   ========================================================= */
+function renderModeSelect(part){
+  const items = getItems(part);
+  const modes = [
+    { id:'classic', emoji:'📋', name:'Chế độ chuẩn',
+      desc:'Làm toàn bộ câu hỏi trên một trang, sau đó nộp bài để xem điểm và đáp án chi tiết.' },
+    { id:'step',    emoji:'🎯', name:'Từng câu một',
+      desc:'Mỗi lần hiện một câu. Trả lời xong biết đúng/sai ngay kèm lời giải thích.' },
+    { id:'speed',   emoji:'⚡', name:'Tốc độ',
+      desc:'Mỗi câu có 12 giây. Hết giờ là mất điểm câu đó — phù hợp để luyện phản xạ nhanh.' }
+  ];
+
+  screen.innerHTML = `
+    <button class="ghost" id="backBtn" style="margin-bottom:18px">← Quay lại</button>
+    <div class="hero">
+      <h1>${partName(part)}</h1>
+      <p>${items.length} câu hỏi · Chọn một trong ba hình thức làm bài bên dưới.</p>
+    </div>
+
+    <div class="section-title">Chọn hình thức làm bài</div>
+    ${modes.map(m => `
+      <button class="part-card" data-mode="${m.id}" style="margin-bottom:14px">
+        <div class="part-emoji">${m.emoji}</div>
+        <div class="part-body">
+          <div class="part-name">${m.name}</div>
+          <div class="part-desc">${m.desc}</div>
+        </div>
+      </button>
+    `).join('')}
+  `;
+
+  document.getElementById('backBtn').addEventListener('click', renderHome);
+  screen.querySelectorAll('[data-mode]').forEach(b => {
+    b.addEventListener('click', () => {
+      const mode = b.dataset.mode;
+      if (mode === 'classic')      startClassic(part);
+      else                         startSequential(part, mode);
+    });
+  });
+  window.scrollTo({ top: 0 });
+}
+
+/* =========================================================
+   CHẾ ĐỘ CHUẨN
+   ========================================================= */
+function startClassic(part){
+  const items = getItems(part);
+  const total = items.length;
+  const answers = {};
+
+  let html = '';
+  let currentCard = null;     // 'mc' | 'sit'
+  let lastSit = null;
+
+  items.forEach(item => {
+    if (item.type === 'mc'){
+      if (currentCard !== 'mc'){
+        if (currentCard) html += '</div>';
+        html += '<div class="card">';
+        currentCard = 'mc';
+      }
+      html += `
+        <div class="stmt">
+          <div class="stmt-head">
+            <span class="badge">${item.label}</span>
+            <p class="stmt-text">${item.text}</p>
+          </div>
+          <div class="opt-list" data-key="${item.id}">
+            ${item.options.map((opt, oi) => `
+              <button class="opt-full" data-v="${oi}">
+                <span class="opt-letter">${UP_LETTERS[oi]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+    } else {
+      if (item.situation.index !== lastSit){
+        if (currentCard) html += '</div>';
+        html += `
+          <div class="card">
+            <div class="situation-label">📌 Tình huống ${item.situation.index} — ${item.situation.who}</div>
+            <div class="context">${item.situation.context}</div>`;
+        currentCard = 'sit';
+        lastSit = item.situation.index;
+      }
+      html += `
+        <div class="stmt">
+          <div class="stmt-head">
+            <span class="badge">${item.label}</span>
+            <p class="stmt-text">${item.text}</p>
+          </div>
+          <div class="choice" data-key="${item.id}">
+            <button class="opt" data-v="true">Đúng</button>
+            <button class="opt" data-v="false">Sai</button>
+          </div>
+        </div>`;
+    }
+  });
+  if (currentCard) html += '</div>';
+
+  screen.innerHTML = `
+    <div class="section-title">${partName(part)} · ${total} câu</div>
+    ${html}
+    <div class="actionbar">
+      <span class="progress-txt" id="pc">Đã trả lời <b>0</b>/${total}</span>
+      <button class="btn btn-primary" id="submitBtn">Nộp bài</button>
+    </div>
+  `;
+
+  const pcEl = document.getElementById('pc');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function updateProgress(){
+    const n = Object.keys(answers).length;
+    pcEl.innerHTML = `Đã trả lời <b>${n}</b>/${total}`;
+  }
+
+  /* MC: chọn 1 trong 4 */
+  screen.querySelectorAll('.opt-list').forEach(group => {
+    const key = group.dataset.key;
+    group.querySelectorAll('.opt-full').forEach(btn => {
+      btn.addEventListener('click', () => {
+        answers[key] = parseInt(btn.dataset.v);
+        group.querySelectorAll('.opt-full').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        updateProgress();
+      });
+    });
+  });
+
+  /* TF: chọn Đúng/Sai */
+  screen.querySelectorAll('.choice').forEach(group => {
+    const key = group.dataset.key;
+    group.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.v === 'true';
+        answers[key] = v;
+        group.querySelectorAll('.opt').forEach(b => b.classList.remove('sel-t', 'sel-f'));
+        btn.classList.add(v ? 'sel-t' : 'sel-f');
+        updateProgress();
+      });
+    });
+  });
+
+  submitBtn.addEventListener('click', () => {
+    const unanswered = total - Object.keys(answers).length;
+    if (unanswered > 0 && !confirm(`Bạn còn ${unanswered} câu chưa trả lời. Vẫn nộp bài?`)) return;
+    const details = items.map(it => ({ ...it, user: answers[it.id] ?? null }));
+    showResult(details, 'Chế độ chuẩn', part);
+  });
+
+  window.scrollTo({ top: 0 });
+}
+
+/* =========================================================
+   CHẾ ĐỘ TỪNG CÂU / TỐC ĐỘ
+   ========================================================= */
+function startSequential(part, mode){
+  const items = getItems(part);
+  const total = items.length;
+  const details = [];
+  const isSpeed = mode === 'speed';
+  const LIMIT = 12000;
+
+  let idx = 0;
+  let answered = false;
+  let rafId = null;
+  let startTime = 0;
+  let timerActive = false;
+
+  function stopTimer(){
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    timerActive = false;
+  }
+
+  function draw(){
+    stopTimer();
+    if (idx >= total){
+      showResult(details, isSpeed ? 'Tốc độ ⚡' : 'Từng câu một', part);
+      return;
+    }
+    const item = items[idx];
+    answered = false;
+
+    /* ----- phần thân câu hỏi ----- */
+    let bodyHTML = '';
+    if (item.type === 'tf'){
+      bodyHTML = `
+        <div class="situation-label">📌 Tình huống ${item.situation.index} — ${item.situation.who}</div>
+        <div class="context">${item.situation.context}</div>
+        <div class="stmt-head">
+          <span class="badge">${item.label}</span>
+          <p class="step-q" style="margin:0">${item.text}</p>
+        </div>
+        <div class="step-opts">
+          <button class="big-opt" data-v="true">✅ ĐÚNG</button>
+          <button class="big-opt" data-v="false">❌ SAI</button>
+        </div>`;
+    } else {
+      bodyHTML = `
+        <div class="step-q">${item.label}. ${item.text}</div>
+        <div class="mc-opts" style="display:flex;flex-direction:column;gap:8px;">
+          ${item.options.map((opt, oi) => `
+            <button class="opt-full" data-v="${oi}">
+              <span class="opt-letter">${UP_LETTERS[oi]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>`;
+    }
+
+    /* ----- header theo mode ----- */
+    let headerHTML = '';
+    if (isSpeed){
+      headerHTML = `
+        <div class="speed-head">
+          <div class="step-count" style="margin:0">Câu ${idx+1} / ${total}</div>
+          <div class="timer" id="timer">12.0s</div>
+        </div>
+        <div class="tbar"><i id="tbar"></i></div>`;
+    } else {
+      headerHTML = `
+        <div class="step-count">Câu ${idx+1} / ${total}</div>
+        <div class="stepbar"><i style="width:${(idx/total)*100}%"></i></div>`;
+    }
+
+    const correctSoFar = details.filter(d => d.user === d.answer).length;
+
+    screen.innerHTML = `
+      ${headerHTML}
+      <div class="card">
+        ${bodyHTML}
+        <div class="feedback" id="fb"></div>
+      </div>
+      <div class="actionbar">
+        <span class="progress-txt">Đúng: <b>${correctSoFar}</b> · Đã làm: <b>${details.length}</b>/${total}</span>
+        <button class="btn btn-primary" id="nextBtn" disabled>
+          ${idx === total - 1 ? 'Xem kết quả 🏁' : 'Tiếp theo →'}
+        </button>
+      </div>
+    `;
+
+    const fb      = document.getElementById('fb');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function submitAnswer(val){
+      if (answered) return;
+      answered = true;
+      stopTimer();
+
+      const ok = (val !== null) && (val === item.answer);
+      details.push({ ...item, user: val });
+
+      /* tô màu đáp án */
+      if (item.type === 'tf'){
+        screen.querySelectorAll('.big-opt').forEach(b => {
+          b.disabled = true;
+          const v = b.dataset.v === 'true';
+          if (v === item.answer) b.classList.add('right');
+          else if (val !== null && v === val) b.classList.add('wrong');
+        });
+      } else {
+        screen.querySelectorAll('.opt-full').forEach(b => {
+          b.disabled = true;
+          b.classList.remove('selected');
+          const v = parseInt(b.dataset.v);
+          if (v === item.answer) b.classList.add('right');
+          else if (val !== null && v === val) b.classList.add('wrong');
+        });
+      }
+
+      /* phản hồi */
+      let msg;
+      if (val === null){
+        msg = `<b>⏰ Hết giờ!</b> Đáp án đúng là: <b>${answerText(item, item.answer)}</b>`;
+      } else if (ok){
+        msg = `<b>✅ Chính xác!</b>`;
+      } else {
+        msg = `<b>❌ Chưa đúng.</b> Đáp án đúng là: <b>${answerText(item, item.answer)}</b>`;
+      }
+      fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = msg + `<br>💡 ${item.explain}`;
+
+      nextBtn.disabled = false;
+
+      /* ở chế độ tốc độ: tự chuyển sau khi trả lời */
+      if (isSpeed){
+        setTimeout(() => { idx++; draw(); }, 900);
+      }
+    }
+
+    /* gắn sự kiện */
+    if (item.type === 'tf'){
+      screen.querySelectorAll('.big-opt').forEach(b => {
+        b.addEventListener('click', () => submitAnswer(b.dataset.v === 'true'));
+      });
+    } else {
+      screen.querySelectorAll('.opt-full').forEach(b => {
+        b.addEventListener('click', () => submitAnswer(parseInt(b.dataset.v)));
+      });
+    }
+
+    nextBtn.addEventListener('click', () => { idx++; draw(); });
+
+    /* timer cho chế độ tốc độ */
+    if (isSpeed){
+      const timerEl = document.getElementById('timer');
+      const barEl   = document.getElementById('tbar');
+      startTime = performance.now();
+      timerActive = true;
+      const tick = () => {
+        if (!timerActive) return;
+        const elapsed = performance.now() - startTime;
+        const left = Math.max(0, LIMIT - elapsed);
+        const p = left / LIMIT;
+        timerEl.textContent = (left / 1000).toFixed(1) + 's';
+        barEl.style.width = (p * 100) + '%';
+        barEl.style.background = p > 0.5 ? 'var(--green)' : p > 0.25 ? 'var(--amber)' : 'var(--red)';
+        if (p <= 0.25) timerEl.classList.add('warn');
+        if (left <= 0){ submitAnswer(null); return; }
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  draw();
+  window.scrollTo({ top: 0 });
+}
+
+/* =========================================================
+   KẾT QUẢ
+   ========================================================= */
+function showResult(details, modeName, part){
+  const total    = details.length;
+  const correct  = details.filter(d => d.user === d.answer).length;
+  const skipped  = details.filter(d => d.user === null).length;
+  const wrong    = total - correct - skipped;
+  const p        = pct(correct, total);
+
+  let msg, color;
+  if (p >= 90)      { msg = 'Xuất sắc! Bạn nắm bài rất vững 🎉'; color = 'var(--green)'; }
+  else if (p >= 75) { msg = 'Khá tốt! Chỉ cần ôn thêm vài chỗ 💪'; color = 'var(--primary)'; }
+  else if (p >= 50) { msg = 'Trung bình – cần ôn lại kỹ hơn nhé 📚'; color = 'var(--amber)'; }
+  else              { msg = 'Cần ôn tập lại toàn bộ nội dung 📖'; color = 'var(--red)'; }
+
+  /* render danh sách chi tiết, có phân nhóm nếu là ALL */
+  let reviewHTML = '';
+  let lastGroup = null;
+  details.forEach(d => {
+    const group = (part === 'ALL') ? (d.type === 'mc' ? 'A' : 'B') : part;
+    if (part === 'ALL' && group !== lastGroup){
+      reviewHTML += `<div class="divider"><span>${group === 'A' ? 'Phần A · Trắc nghiệm nhiều lựa chọn' : 'Phần B · Trắc nghiệm Đúng – Sai'}</span></div>`;
+      lastGroup = group;
+    }
+    const status = d.user === null ? 'skip' : (d.user === d.answer ? 'ok' : 'no');
+    const userCls = status === 'ok' ? 'u-ok' : (status === 'skip' ? '' : 'u-no');
+    reviewHTML += `
+      <div class="rev-item ${status}">
+        <span class="badge">${d.label}</span>
+        <div class="rev-body">
+          <div class="rev-text">${d.text}</div>
+          <div class="rev-meta">
+            <span>Bạn chọn: <b class="${userCls}">${d.user === null ? 'Chưa trả lời' : answerText(d, d.user)}</b></span>
+            <span>Đáp án: <b class="u-ok">${answerText(d, d.answer)}</b></span>
+          </div>
+          <div class="rev-exp">💡 ${d.explain}</div>
+        </div>
+      </div>`;
+  });
+
+  screen.innerHTML = `
+    <div class="card result-hero">
+      <div class="score-ring" style="--p:${p}">
+        <span class="score-num" style="color:${color}">${p}%</span>
+        <span class="score-sub">Chính xác</span>
+      </div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-detail">${partName(part)} · ${modeName}</div>
+      <div class="stat-row">
+        <div class="stat ok"><b>${correct}</b><span>Đúng</span></div>
+        <div class="stat no"><b>${wrong}</b><span>Sai</span></div>
+        ${skipped ? `<div class="stat skip"><b>${skipped}</b><span>Bỏ trống</span></div>` : ''}
+        <div class="stat"><b>${total}</b><span>Tổng câu</span></div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <span class="progress-txt">Xem lại đáp án bên dưới 👇</span>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-light" id="backHome">Trang chủ</button>
+        <button class="btn btn-primary" id="retryBtn">Làm lại</button>
+      </div>
+    </div>
+
+    <div class="section-title">Chi tiết bài làm</div>
+    <div class="card">${reviewHTML}</div>
+  `;
+
+  document.getElementById('backHome').addEventListener('click', renderHome);
+  document.getElementById('retryBtn').addEventListener('click', () => {
+    if (details[0] && details[0].type === 'mc' && part === 'A') startClassic(part);
+    else startClassic(part);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================
+   KHỞI ĐỘNG
+   ========================================================= */
+renderHome();
+</script>
+</body>
+</html>
